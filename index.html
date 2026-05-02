@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العد التنازلي لانتهاء المأمورية الثانية</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Tahoma", sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 50px 20px 30px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Countdown */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.box {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    width: 100px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+}
+
+.box span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.label {
+    font-size: 14px;
+    color: #cbd5f5;
+}
+
+/* Sections */
+.section {
+    background: rgba(255,255,255,0.06);
+    margin: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.section h2 {
+    margin-bottom: 15px;
+    color: #38bdf8;
+}
+
+/* Tips & reality lists */
+ul li {
+    margin-bottom: 10px;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+/* القسم القابل للنقر (من أعمالنا) */
+.clickable-header {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+.clickable-header h2 {
+    margin-bottom: 0;
+    display: inline-block;
+}
+.toggle-icon {
+    font-size: 1.4rem;
+    transition: transform 0.3s ease;
+    color: #7dd3fc;
+}
+.clickable-header:hover .toggle-icon {
+    transform: scale(1.1);
+}
+.our-work-content {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+    display: none;
+    animation: fadeSlideUp 0.5s ease-out;
+}
+.our-work-content.show {
+    display: block;
+}
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* بطاقة Cvmaker */
+.cv-card {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: center;
+    transition: 0.2s;
+}
+.cv-info {
+    flex: 2;
+    min-width: 200px;
+}
+.cv-info h3 {
+    font-size: 24px;
+    color: #facc15;
+    margin-bottom: 8px;
+}
+.cv-info p {
+    line-height: 1.6;
+    margin: 12px 0;
+    color: #e2e8f0;
+}
+.templates-badge {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+.template-tag {
+    background: #1e293b;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 13px;
+    color: #b9e0ff;
+    border: 1px solid #2d4d6e;
+}
+.cv-link-btn {
+    display: inline-block;
+    background: linear-gradient(95deg, #0f2b3d, #1e4a6e);
+    padding: 12px 28px;
+    border-radius: 40px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 8px;
+    border: 1px solid #38bdf8;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.cv-link-btn:hover {
+    background: linear-gradient(95deg, #1e4a6e, #2c6288);
+    transform: scale(1.02);
+    letter-spacing: 0.5px;
+}
+.cv-preview {
+    flex: 1;
+    text-align: center;
+    background: rgba(255,255,240,0.05);
+    border-radius: 24px;
+    padding: 15px;
+    backdrop-filter: blur(4px);
+    min-width: 160px;
+}
+.cv-preview span {
+    font-size: 3rem;
+    display: block;
+}
+.style-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    font-size: 22px;
+}
+hr {
+    border-color: rgba(255,255,255,0.1);
+    margin: 10px 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #cbd5f5;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .box {
+        width: 80px;
+        padding: 15px;
+    }
+    .cv-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .cv-info {
+        text-align: center;
+    }
+    .templates-badge {
+        justify-content: center;
+    }
+    .clickable-header {
+        flex-direction: row;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>⏳ متبقي على انتهاء المأمورية الثانية</h1>
+    <div class="countdown">
+        <div class="box"><span id="days">0</span><div class="label">يوم</div></div>
+        <div class="box"><span id="hours">0</span><div class="label">ساعة</div></div>
+        <div class="box"><span id="minutes">0</span><div class="label">دقيقة</div></div>
+        <div class="box"><span id="seconds">0</span><div class="label">ثانية</div></div>
+    </div>
+</header>
+
+<!-- توصيات طريفة -->
+<div class="section">
+    <h2>😄 توصيات للمواطن (بأسلوب خفيف)</h2>
+    <ul id="tips">
+        <li>إذا وعدك أحدهم بالجنة على الأرض… اسأله أولًا عن فاتورة الماء والكهرباء 😄</li>
+        <li>صوتك ليس للبيع… حتى لو كان العرض "لفترة محدودة" ⏳</li>
+        <li>لا تصوّت لأن صديقك قال لك… صديقك قد يندم، لكن صوتك سيبقى 😅</li>
+        <li>الابتسامة في المأمورية لا تعني دائمًا ابتسامة بعد المأمورية 😉</li>
+        <li>إذا كان المسؤول يظهر فقط قبل انتهاء المأمورية… فهذه ليست صدفة 🕵️‍♂️</li>
+        <li>الوعود سهلة… التنفيذ هو الاختبار الحقيقي 🧠</li>
+        <li>لا تنخدع بالخطابات الطويلة… أحيانًا تختبئ الحقيقة في التفاصيل 🔍</li>
+        <li>اليوم القادم قصير… لكن نتائج المأمورية طويلة جدًا 😬</li>
+        <li>فكر في مستقبلك… لا في وجبة اليوم فقط 🍽️</li>
+        <li>استعمل عقلك… فهو أفضل من أي حملة إعلانية 🤝</li>
+    </ul>
+</div>
+
+<!-- الواقع -->
+<div class="section">
+    <h2>📊 تذكير بالواقع</h2>
+    <ul id="reality">
+        <li>تحسين مستوى المعيشة يحتاج قرارات واعية.</li>
+        <li>التعليم والصحة أساس أي نهضة حقيقية.</li>
+        <li>البطالة ليست رقمًا… بل حياة ناس.</li>
+        <li>البنية التحتية ليست رفاهية بل ضرورة.</li>
+        <li>المشاركة الواعية هي بداية التغيير.</li>
+    </ul>
+</div>
+
+<!-- ========== من أعمالنا أيضاً (قابل للنقر) ========== -->
+<div class="section" id="ourWorkSection">
+    <div class="clickable-header" id="toggleWorkBtn">
+        <h2>✨ من أعمالنا أيضاً</h2>
+        <span class="toggle-icon" id="toggleIcon">▼</span>
+    </div>
+    <!-- المحتوى المخفي الذي يظهر عند الضغط -->
+    <div id="ourWorkDynamicContent" class="our-work-content">
+        <div class="cv-card">
+            <div class="cv-info">
+                <h3>🤖 Cvmaker (قوالب ذكاء اصطناعي)</h3>
+                <p>منصة عصرية لإنشاء السير الذاتية الاحترافية بالذكاء الاصطناعي. صمم سيرتك الذاتية في دقائق مع <strong>قوالب متعددة وعصرية</strong> تناسب كل المجالات: تقني، طبي، إداري، مبدع، حديث، كلاسيكي وغيرها.</p>
+                <div class="templates-badge">
+                    <span class="template-tag">📄 قالب حديث</span>
+                    <span class="template-tag">🎨 قالب إبداعي</span>
+                    <span class="template-tag">💼 قالب تنفيذي</span>
+                    <span class="template-tag">🌟 ميني مال</span>
+                    <span class="template-tag">📊 احترافي داكن</span>
+                </div>
+                <a href="https://cvmaker-main-wbndvb.free.laravel.cloud/" target="_blank" class="cv-link-btn">
+                    🔗 زيارة Cvmaker الآن ←
+                </a>
+                <p style="font-size: 12px; margin-top: 12px; opacity: 0.8;">أنشئ سيرتك الذكية عبر الذكاء الاصطناعي – قوالب جاهزة، تصميم سريع، ونتائج مبهرة.</p>
+            </div>
+            <div class="cv-preview">
+                <span>📄✨</span>
+                <div class="style-icons">
+                    <span>⚡</span> <span>🎯</span> <span>🖌️</span>
+                </div>
+                <p style="margin-top: 8px; font-weight: bold;">قوالب عصرية<br> +20 نموذج</p>
+                <hr style="width: 50%; margin: 8px auto;">
+                <small>ذكاء اصطناعي مدمج</small>
+            </div>
+        </div>
+        <div style="margin-top: 20px; text-align: center; font-size: 13px; background: rgba(255,255,255,0.02); border-radius: 30px; padding: 8px;">
+            🧠 نصيحة: جرب معاينة القالب قبل التحميل – تجربة فريدة وسهلة.
+        </div>
+    </div>
+</div>
+
+<footer>
+    موقع توعوي ✨ — نهاية المأمورية الثانية | <span style="color:#90d0ff;">نعمل على تمكين سيرتك الذاتية بذكاء</span>
+</footer>
+
+<script>
+// العد التنازلي (تاريخ انتهاء المأمورية الثانية: 1 أغسطس 2029)
+const targetDate = new Date("August 1, 2029 00:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerText = days >= 0 ? days : 0;
+    document.getElementById("hours").innerText = hours >= 0 ? hours : 0;
+    document.getElementById("minutes").innerText = minutes >= 0 ? minutes : 0;
+    document.getElementById("seconds").innerText = seconds >= 0 ? seconds : 0;
+}
+
+setInterval(updateCountdown, 1000);
+
+// Animation for lists
+function animateList(id) {
+    const items = document.querySelectorAll(`#${id} li`);
+    items.forEach((item, index) => {
+        setTimeout(() => {
+            item.style.transition = "0.5s";
+            item.style.opacity = "1";
+            item.style.transform = "translateY(0)";
+        }, index * 250);
+    });
+}
+
+// إظهار/إخفاء "من أعمالنا"
+function setupToggleWork() {
+    const toggleBtn = document.getElementById('toggleWorkBtn');
+    const contentDiv = document.getElementById('ourWorkDynamicContent');
+    const iconSpan = document.getElementById('toggleIcon');
+    
+    if (!toggleBtn || !contentDiv) return;
+    
+    contentDiv.classList.remove('show');
+    
+    toggleBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (contentDiv.classList.contains('show')) {
+            contentDiv.classList.remove('show');
+            if (iconSpan) iconSpan.innerHTML = '▼';
+        } else {
+            contentDiv.classList.add('show');
+            if (iconSpan) iconSpan.innerHTML = '▲';
+        }
+    });
+}
+
+window.onload = () => {
+    updateCountdown();
+    animateList("tips");
+    animateList("reality");
+    setupToggleWork();
+    
+    const nowCheck = new Date().getTime();
+    if (targetDate < nowCheck) {
+        document.getElementById("days").innerText = "0";
+        document.getElementById("hours").innerText = "0";
+        document.getElementById("minutes").innerText = "0";
+        document.getElementById("seconds").innerText = "0";
+    }
+};
+</script>
+</body>
+</html>
